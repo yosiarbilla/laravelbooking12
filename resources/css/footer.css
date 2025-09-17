@@ -1,0 +1,103 @@
+/* Footer CSS Variables - Following design.json specifications */
+:root {
+  --footer-bg: #4F4D3D;
+  --footer-text: #FFFFFF;
+  --footer-text-muted: rgba(255,255,255,0.85);
+  --footer-divider: rgba(255,255,255,0.15);
+  --footer-section-y: 48px;
+  --footer-gap-rows: 18px;
+  --footer-gap-cols: 48px;
+}
+
+/* Footer Component Styles */
+.site-footer {
+  width: 100%;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+.site-footer .footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+  .site-footer .footer-container {
+    padding: 0 40px;
+  }
+}
+
+.site-footer .footer-main {
+  padding: var(--footer-section-y) 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--footer-gap-rows);
+}
+
+@media (min-width: 768px) {
+  .site-footer .footer-main {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--footer-gap-cols);
+  }
+}
+
+.site-footer .footer-section h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.site-footer .footer-section p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--footer-text-muted);
+  margin: 12px 0 0 0;
+}
+
+.site-footer .footer-section .footer-list {
+  margin: 12px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.site-footer .footer-section .footer-list p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--footer-text-muted);
+}
+
+.site-footer .footer-map {
+  margin: 16px 0 0 0;
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.site-footer .footer-copyright {
+  border-top: 1px solid var(--footer-divider);
+}
+
+.site-footer .footer-copyright .copyright-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--footer-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .site-footer .footer-copyright .copyright-content {
+    padding: 16px 40px;
+  }
+}
