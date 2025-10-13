@@ -1,179 +1,87 @@
 {
   "meta": {
-    "page": "manage-booking",
+    "component": "site-footer",
     "version": "1.0",
-    "stack": ["Laravel Starter Kit", "React", "TailwindCSS", "shadcn/ui (optional)"],
-    "font": "Poppins"
+    "framework": "TailwindCSS",
+    "font": "Poppins",
+    "notes": "Footer tiga kolom dengan latar dark-olive, judul uppercase bold, teks putih, peta di kolom kiri, dan copyright bar."
   },
-
   "tokens": {
     "colors": {
-      "bg.body": "#F5F6F8",
-      "bg.card": "#FFFFFF",
-      "ink.base": "#0F172A",
-      "ink.muted": "#6B7280",
-      "border": "#E5E7EB",
-      "sidebar.bg": "#FFFFFF",
-      "sidebar.icon": "#111827",
-      "primary": "#7C3AED",
-      "badge": {
-        "pending.bg": "#FEEFCB",
-        "pending.text": "#9A6A00",
-        "inprogress.bg": "#D9E7FF",
-        "inprogress.text": "#1E40AF",
-        "cancelled.bg": "#FAD1D1",
-        "cancelled.text": "#7F1D1D",
-        "confirmed.bg": "#D1FADF",
-        "confirmed.text": "#065F46"
-      },
-      "action": {
-        "view": "#14B8A6",
-        "edit": "#3B82F6",
-        "delete": "#EF4444",
-        "confirm": "#16A34A",
-        "reject": "#EF4444"
-      }
-    },
-    "radius": { "sm": "8px", "md": "12px", "lg": "16px", "pill": "999px" },
-    "shadow": {
-      "card": "0 8px 24px rgba(15, 23, 42, 0.08)",
-      "tableRow": "0 1px 0 rgba(0,0,0,0.04)"
+      "bg": "#4F4D3D",
+      "text": "#FFFFFF",
+      "textMuted": "rgba(255,255,255,0.85)",
+      "divider": "rgba(255,255,255,0.15)"
     },
     "typography": {
       "family": "Poppins, ui-sans-serif, system-ui, sans-serif",
-      "h1": "32px/1.2 700",
-      "sub": "14px/1.4 400",
-      "cell": "14px/1.6 400"
+      "title": { "size": "18px", "weight": 700, "transform": "uppercase", "tracking": "0.06em" },
+      "body":  { "size": "14px", "weight": 500, "leading": "1.7" },
+      "copyright": { "size": "13px", "weight": 500 }
     },
-    "sizes": { "container": "max-w-[1280px]" }
+    "radii": { "map": "8px" },
+    "sizes": { "container": "max-w-[1280px]", "mapH": "200px" },
+    "spacing": { "sectionY": "48px", "gapCols": "48px", "gapRows": "18px" }
   },
-
   "layout": {
-    "root": "min-h-screen bg-[var(--bg-body)]",
-    "shell": "grid grid-cols-[260px_1fr] gap-0",
-    "sidebar": "h-screen sticky top-0 bg-[var(--sidebar-bg)] border-r border-[var(--border)]",
-    "content": "px-6 lg:px-10 py-8 {tokens.sizes.container} mx-auto",
+    "root": "w-full bg-[var(--bg)] text-[var(--text)]",
+    "top": "mx-auto {tokens.sizes.container} px-6 lg:px-10 py-[var(--sectionY)] grid grid-cols-1 md:grid-cols-3 gap-y-[var(--gapRows)] md:gap-x-[var(--gapCols)]",
+    "bottom": "border-t border-[var(--divider)]",
+    "bottomInner": "mx-auto {tokens.sizes.container} px-6 lg:px-10 py-4 text-[13px] text-[var(--textMuted)]",
     "cssVars": {
-      "--bg-body": "{tokens.colors.bg.body}",
-      "--sidebar-bg": "{tokens.colors.sidebar.bg}",
-      "--border": "{tokens.colors.border}"
+      "--bg": "{tokens.colors.bg}",
+      "--text": "{tokens.colors.text}",
+      "--textMuted": "{tokens.colors.textMuted}",
+      "--divider": "{tokens.colors.divider}",
+      "--sectionY": "{tokens.spacing.sectionY}",
+      "--gapRows": "{tokens.spacing.gapRows}",
+      "--gapCols": "{tokens.spacing.gapCols}"
     }
   },
-
-  "sidebar": {
-    "brand": "px-5 py-4 flex items-center gap-3 text-[var(--ink-base)] font-semibold",
-    "sectionLabel": "px-5 mt-6 mb-2 text-xs uppercase tracking-wider text-[var(--ink-muted)]",
-    "navItem": "mx-2 px-3 py-2 rounded-[10px] flex items-center gap-3 text-[15px] text-[var(--ink-base)] hover:bg-gray-100",
-    "navItemActive": "bg-gray-100 font-semibold",
-    "icon": "w-5 h-5 text-[var(--sidebar-icon)]",
-    "cssVars": {
-      "--ink-base": "{tokens.colors.ink.base}",
-      "--ink-muted": "{tokens.colors.ink.muted}",
-      "--sidebar-icon": "{tokens.colors.sidebar.icon}"
-    }
-  },
-
-  "header": {
-    "title": "text-[32px] leading-tight font-bold text-[var(--ink-base)]",
-    "subtitle": "mt-1 text-[14px] text-[var(--ink-muted)]",
-    "actions": {
-      "primaryBtn": "ml-auto inline-flex items-center gap-2 bg-[var(--primary)] text-white px-4 py-2 rounded-[10px] hover:opacity-90",
-      "cssVars": { "--primary": "{tokens.colors.primary}" }
-    }
-  },
-
-  "tableCard": {
-    "wrapper": "mt-6 bg-[var(--bg-card)] rounded-[16px] shadow-[var(--shadow-card)] border border-[var(--border)]",
-    "header": "px-6 py-3 border-b border-[var(--border)] text-[13px] text-[var(--ink-muted)] uppercase",
-    "table": {
-      "root": "w-full table-fixed",
-      "th": "px-6 py-3 text-left text-[12px] font-medium text-[var(--ink-muted)] uppercase tracking-wide",
-      "td": "px-6 py-4 align-middle text-[14px] text-[var(--ink-base)]",
-      "row": "border-b border-[var(--border)] last:border-0"
+  "columns": {
+    "location": {
+      "title": "text-[18px] font-bold tracking-[0.06em] uppercase",
+      "address": "mt-3 text-[14px] leading-[1.7] font-medium text-[var(--textMuted)] max-w-[38ch]",
+      "map": "mt-4 w-full h-[200px] rounded-[8px] overflow-hidden shadow-sm bg-black/10",
+      "mapNote": "Gunakan <iframe Google Maps> atau <img> screenshot; pastikan rounded radius 8px."
     },
-    "cssVars": {
-      "--bg-card": "{tokens.colors.bg.card}",
-      "--ink-base": "{tokens.colors.ink.base}",
-      "--ink-muted": "{tokens.colors.ink.muted}",
-      "--border": "{tokens.colors.border}",
-      "--shadow-card": "{tokens.shadow.card}"
-    }
-  },
-
-  "columns": [
-    { "key": "invoice",        "label": "Invoice",       "width": "160px" },
-    { "key": "name",           "label": "Nama",          "width": "160px" },
-    { "key": "contact",        "label": "Kontak",        "width": "190px", "mutedSub": true },
-    { "key": "dateShift",      "label": "Tanggal/Shift", "width": "160px" },
-    { "key": "seat",           "label": "Seat",          "width": "60px",  "align": "center" },
-    { "key": "category",       "label": "Kategori",      "width": "90px" },
-    { "key": "ktp",            "label": "KTP",           "width": "110px", "type": "link", "linkLabel": "Preview" },
-    { "key": "proof",          "label": "Bukti",         "width": "70px",  "muted": true, "placeholder": "-" },
-    { "key": "status",         "label": "Status",        "width": "120px", "type": "badge" },
-    { "key": "actions",        "label": "Aksi",          "width": "170px", "type": "actions" }
-  ],
-
-  "statusBadge": {
-    "mapping": {
-      "pending":    { "bg": "{tokens.colors.badge.pending.bg}",    "text": "{tokens.colors.badge.pending.text}" },
-      "in-progress":{ "bg": "{tokens.colors.badge.inprogress.bg}", "text": "{tokens.colors.badge.inprogress.text}" },
-      "cancelled":  { "bg": "{tokens.colors.badge.cancelled.bg}",  "text": "{tokens.colors.badge.cancelled.text}" },
-      "confirmed":  { "bg": "{tokens.colors.badge.confirmed.bg}",  "text": "{tokens.colors.badge.confirmed.text}" }
+    "hours": {
+      "title": "text-[18px] font-bold tracking-[0.06em] uppercase",
+      "list": "mt-3 space-y-1.5 text-[14px] font-medium text-[var(--textMuted)]",
+      "items": [
+        "Tuesday - Friday",
+        "11:00 - 19:30",
+        "Saturday",
+        "08:00 - 13:00",
+        "Sunday - Monday",
+        "Closed"
+      ]
     },
-    "class": "inline-flex items-center px-3 py-1 rounded-[999px] text-[12px] font-medium"
-  },
-
-  "rowActions": {
-    "view":    { "label": "View",    "class": "inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[var(--action-view)] text-white hover:opacity-90",    "icon": "eye" },
-    "edit":    { "label": "Edit",    "class": "inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[var(--action-edit)] text-white hover:opacity-90",    "icon": "pen" },
-    "delete":  { "label": "Delete",  "class": "inline-flex items-center justify-center w-9 h-9 rounded-[10px] bg-[var(--action-delete)] text-white hover:opacity-90",  "icon": "trash" },
-    "confirm": { "label": "Confirm", "class": "inline-flex items-center gap-2 px-3 py-2 rounded-[999px] bg-[var(--action-confirm)] text-white hover:opacity-90",       "icon": "check" },
-    "reject":  { "label": "Reject",  "class": "inline-flex items-center gap-2 px-3 py-2 rounded-[999px] bg-[var(--action-reject)]  text-white hover:opacity-90",       "icon": "x" },
-    "cssVars": {
-      "--action-view": "{tokens.colors.action.view}",
-      "--action-edit": "{tokens.colors.action.edit}",
-      "--action-delete": "{tokens.colors.action.delete}",
-      "--action-confirm": "{tokens.colors.action.confirm}",
-      "--action-reject": "{tokens.colors.action.reject}"
+    "contacts": {
+      "title": "text-[18px] font-bold tracking-[0.06em] uppercase",
+      "list": "mt-3 space-y-2 text-[14px] font-medium text-[var(--textMuted)]",
+      "items": [
+        "08534214514",
+        "021 02131313",
+        "lmao@gmail.com"
+      ]
     }
   },
-
-  "pagination": {
-    "wrapper": "mt-5 flex items-center justify-end gap-2",
-    "button": "w-9 h-9 grid place-items-center rounded-[10px] border border-[var(--border)] bg-white hover:bg-gray-50",
-    "active": "bg-[var(--primary)] text-white border-transparent"
+  "copyright": {
+    "text": "2024 The19Room Library. All rights reserved.",
+    "class": "text-[13px] font-medium"
   },
-
-  "emptyState": {
-    "wrapper": "py-16 text-center text-[var(--ink-muted)]",
-    "title": "text-lg font-semibold text-[var(--ink-base)]",
-    "desc": "mt-1 text-[var(--ink-muted)]",
-    "cta": "mt-4 inline-flex items-center gap-2 bg-[var(--primary)] text-white px-4 py-2 rounded-[10px]"
-  },
-
-  "shadcn": {
-    "use": true,
-    "components": {
-      "Table": { "root": "table", "header": "thead", "row": "tr", "cell": "td", "headCell": "th" },
-      "Badge": { "mapTo": "statusBadge" },
-      "Button": { "mapTo": "rowActions" },
-      "Pagination": { "mapTo": "pagination" },
-      "Card": { "mapTo": "tableCard.wrapper" }
-    }
-  },
-
   "responsive": {
-    "row": {
-      "collapseBelow": "md",
-      "mobileStack": [
-        "invoice",
-        "name",
-        "contact",
-        "dateShift",
-        ["seat", "category", "status"],
-        "actions"
-      ],
-      "rowClass": "md:table-row grid grid-cols-2 gap-2 md:gap-0 p-4 md:p-0"
-    }
-  }
+    "stackBelow": "md",
+    "orderMobile": ["location", "hours", "contacts"],
+    "spacingMobile": { "gapY": "24px", "mapH": "180px" }
+  },
+  "examples": {
+    "html": "<footer class='w-full bg-[var(--bg)] text-[var(--text)]'><div class='mx-auto max-w-[1280px] px-6 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-3 gap-y-6 md:gap-x-12'><section><h3 class='text-[18px] font-bold tracking-[0.06em] uppercase'>Location</h3><p class='mt-3 text-sm leading-7 text-[var(--textMuted)] max-w-[38ch]'>Jl. Dipati Ukur No.66C, Lebakgede, Kecamatan Coblong, Kota Bandung, Jawa Barat 40132</p><div class='mt-4 w-full h-[200px] rounded-[8px] overflow-hidden bg-black/10'></div></section><section><h3 class='text-[18px] font-bold tracking-[0.06em] uppercase'>Operational Hours</h3><div class='mt-3 space-y-1.5 text-sm text-[var(--textMuted)]'><p>Tuesday - Friday</p><p>11:00 - 19:30</p><p>Saturday</p><p>08:00 - 13:00</p><p>Sunday - Monday</p><p>Closed</p></div></section><section><h3 class='text-[18px] font-bold tracking-[0.06em] uppercase'>Contacts</h3><div class='mt-3 space-y-2 text-sm text-[var(--textMuted)]'><p>08534214514</p><p>021 02131313</p><p>lmao@gmail.com</p></div></section></div><div class='border-t border-[var(--divider)]'><div class='mx-auto max-w-[1280px] px-6 lg:px-10 py-4 text-[13px] text-[var(--textMuted)]'>2024 The19Room Library. All rights reserved.</div></div></footer>"
+  },
+  "do_not": [
+    "Jangan gunakan gradient pada background footer—tetap solid dark-olive (#4F4D3D).",
+    "Jangan gunakan warna teks selain putih/putih-85 untuk kontras.",
+    "Jangan hilangkan uppercase + tracking pada judul kolom."
+  ]
 }

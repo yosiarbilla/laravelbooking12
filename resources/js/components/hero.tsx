@@ -132,30 +132,30 @@ export default function Hero({
 
     return (
         <section className="w-full bg-[#CDA75A]">
-            <div className="mx-auto max-w-[1280px] px-6 lg:px-10 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[48px] items-center">
+            <div className="mx-auto max-w-[1280px] px-6 lg:px-10 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-[56px] items-center">
                 {/* Text Block */}
                 <div className="flex flex-col justify-center items-center text-center">
                     <h1 
-                        className="text-[clamp(32px,4vw,56px)] font-bold tracking-[-0.01em] text-[#111111]"
+                        className="text-[clamp(36px,5vw,64px)] font-bold tracking-[-0.01em] text-[#111111]"
                         style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}
                     >
                         {title}
                     </h1>
                     <h2 
-                        className="mt-1 text-[clamp(22px,2.4vw,34px)] font-medium tracking-[-0.01em] text-[#111111]"
+                        className="mt-2 text-[clamp(24px,3vw,38px)] font-medium tracking-[-0.01em] text-[#111111]"
                         style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}
                     >
                         {subtitle}
                     </h2>
                     <p 
-                        className="mt-4 text-[18px] text-[#2B2B2B] font-medium"
+                        className="mt-5 text-[18px] lg:text-[20px] text-[#2B2B2B] font-medium"
                         style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}
                     >
                         {description}
                     </p>
                     <button 
                         onClick={ctaAction}
-                        className="group mt-8 inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B35] to-[#F7931E] text-white px-6 py-3 rounded-[10px] shadow-[0_8px_18px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_25px_rgba(255,107,53,0.3)] hover:scale-105 transition-all duration-300 cursor-pointer font-semibold text-[14px] w-fit"
+                        className="group mt-9 inline-flex items-center gap-2 bg-gradient-to-r from-[#FF6B35] to-[#F7931E] text-white px-7 py-3.5 rounded-[10px] shadow-[0_8px_18px_rgba(0,0,0,0.12)] hover:shadow-[0_12px_25px_rgba(255,107,53,0.3)] hover:scale-105 transition-all duration-300 cursor-pointer font-semibold text-[15px] w-fit"
                         style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}
                     >
                         {ctaIcon && (
@@ -172,7 +172,7 @@ export default function Hero({
                 <div className="relative flex items-center justify-center">
                     <div 
                         ref={containerRef}
-                        className="relative w-full max-w-[720px] h-[min(56vh,560px)] rounded-[16px] shadow-[0_24px_40px_rgba(0,0,0,0.18)] overflow-hidden"
+                        className="relative w-full max-w-[780px] h-[min(62vh,640px)] rounded-[16px] shadow-[0_24px_40px_rgba(0,0,0,0.18)] overflow-hidden"
                     >
                         <img
                             ref={imageRef}

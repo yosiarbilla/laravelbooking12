@@ -12,7 +12,7 @@ interface PublicLayoutProps {
 
 export default function PublicLayout({ children, auth, title }: PublicLayoutProps) {
     return (
-        <div className="min-h-screen bg-[var(--bg-page)] overflow-x-hidden" style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}>
+        <div className="min-h-screen bg-[var(--bg-page)] overflow-x-hidden flex flex-col" style={{ fontFamily: 'Poppins, ui-sans-serif, system-ui, sans-serif' }}>
             {/* Navbar */}
             <NavbarNew auth={auth} />
             

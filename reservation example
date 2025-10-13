@@ -1,0 +1,411 @@
+<div>
+    <!-- Hero Section with Gray Background -->
+    <section class="relative min-h-screen py-8 bg-gray-200">
+        
+        <div class="max-w-2xl mx-auto px-4 space-y-8">
+        
+        {{-- Card Preview Seat (Atas) --}}
+        <div class="bg-white rounded-lg shadow-2xl p-4 sm:p-6 md:p-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">Preview Seat</h2>
+
+            {{-- Controls --}}
+            <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {{-- Pilih Tanggal --}}
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Pilih Tanggal</label>
+                    <input 
+                        type="date" 
+                        wire:model.live="date"
+                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    >
+                </div>
+
+                {{-- Pilih Shift --}}
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">Pilih Shift</label>
+                    <select 
+                        wire:model.live="shift"
+                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    >
+                        <option value="A">Shift A</option>
+                        <option value="B">Shift B</option>
+                        <option value="C">Shift C</option>
+                    </select>
+                </div>
+            </div>
+
+            {{-- Kotak Tanggal dan Shift di Luar Container --}}
+            <div class="flex justify-between items-center mb-6">
+                {{-- Kotak Tanggal di Kiri --}}
+                <div class="bg-white border-2 border-gray-400 rounded-lg px-4 py-2 shadow-sm">
+                    <div class="text-sm font-bold text-gray-700">{{ date('d/m/Y', strtotime($date)) }}</div>
+                </div>
+
+                {{-- Kotak Shift di Kanan --}}
+                <div class="bg-gray-800 text-white border-2 border-gray-600 rounded-lg px-4 py-2 shadow-sm">
+                    <div class="text-sm font-bold">SHIFT {{ strtoupper($shift) }}</div>
+                </div>
+            </div>
+
+            {{-- Room Layout Container --}}
+            <div class="bg-gray-100 border-4 border-black rounded-lg p-6 mb-6 relative" style="height: 350px;">
+                
+                {{-- Gray Frame Elements --}}
+                <div class="absolute left-2 top-4 bottom-4 w-2 bg-gray-300 rounded"></div>
+                <div class="absolute right-2 top-4 bottom-4 w-2 bg-gray-300 rounded"></div>
+                <div class="absolute left-8 right-8 top-2 h-2 bg-gray-300 rounded"></div>
+                <div class="absolute left-8 right-8 bottom-2 h-2 bg-gray-300 rounded"></div>
+
+                {{-- FRONT DESK --}}
+                <div class="absolute top-8 right-14 bg-gray-300 border border-gray-500 rounded px-3 py-1 text-xs font-bold text-gray-700">
+                    FRONT DESK
+                </div>
+
+                {{-- Top Row (4 seats) --}}
+                <div class="absolute top-12 left-1/2 transform -translate-x-1/2 flex gap-10">
+                    @for($i = 1; $i <= 4; $i++)
+                        @php
+                            $seat = collect($seats)->firstWhere('seat_number', sprintf('%02d', $i));
+                        @endphp
+                        @if($seat)
+                            <div class="text-center">
+                                <div class="block p-1 {{ $seat['reserved'] ? 'opacity-50' : '' }}"
+                                     title="Seat {{ $seat['seat_number'] }} {{ $seat['reserved'] ? '(Reserved)' : '(Available)' }}"
+                                >
+                                    <!-- Hugeicons Seat -->
+                                    <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                              d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                    {{ $seat['seat_number'] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endfor
+                </div>
+
+                {{-- 2 Meja Lingkar Kecil di antara Top Row --}}
+                <!-- <div class="absolute top-14 left-1/3 w-2 h-4 bg-gray-300 rounded-full border border-gray-400"></div>
+                <div class="absolute top-14 right-1/3 w-2 h-4 bg-gray-300 rounded-full border border-gray-400"></div> -->
+
+                {{-- Middle Top Row (8 seats) --}}
+                <div class="absolute top-24 left-1/2 transform -translate-x-1/2 flex gap-1">
+                    @for($i = 5; $i <= 12; $i++)
+                        @php
+                            $seat = collect($seats)->firstWhere('seat_number', sprintf('%02d', $i));
+                        @endphp
+                        @if($seat)
+                            <div class="text-center">
+                                <div class="block p-1 {{ $seat['reserved'] ? 'opacity-50' : '' }}"
+                                     title="Seat {{ $seat['seat_number'] }} {{ $seat['reserved'] ? '(Reserved)' : '(Available)' }}"
+                                >
+                                    <!-- Hugeicons Seat -->
+                                    <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                              d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                    {{ $seat['seat_number'] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endfor
+                </div>
+
+                {{-- Left Side (2 seats) --}}
+                <div class="absolute left-1 top-1/2 transform -translate-y-1/2 flex flex-col gap-3">
+                    @for($i = 13; $i <= 14; $i++)
+                        @php
+                            $seat = collect($seats)->firstWhere('seat_number', sprintf('%02d', $i));
+                        @endphp
+                        @if($seat)
+                            <div class="text-center">
+                                <div class="block p-1 {{ $seat['reserved'] ? 'opacity-50' : '' }}"
+                                     title="Seat {{ $seat['seat_number'] }} {{ $seat['reserved'] ? '(Reserved)' : '(Available)' }}"
+                                >
+                                    <!-- Hugeicons Seat -->
+                                    <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                              d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                    {{ $seat['seat_number'] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endfor
+                </div>
+
+                {{-- Right Side (2 seats) --}}
+                <div class="absolute right-1 top-1/2 transform -translate-y-1/2 flex flex-col gap-3">
+                    @for($i = 15; $i <= 16; $i++)
+                        @php
+                            $seat = collect($seats)->firstWhere('seat_number', sprintf('%02d', $i));
+                        @endphp
+                        @if($seat)
+                            <div class="text-center">
+                                <div class="block p-1 {{ $seat['reserved'] ? 'opacity-50' : '' }}"
+                                     title="Seat {{ $seat['seat_number'] }} {{ $seat['reserved'] ? '(Reserved)' : '(Available)' }}"
+                                >
+                                    <!-- Hugeicons Seat -->
+                                    <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                              d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                    {{ $seat['seat_number'] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endfor
+                </div>
+
+                {{-- Central Table --}}
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-400 rounded-lg w-64 h-12 shadow-inner">
+                </div>
+
+                {{-- Bottom Row (8 seats) --}}
+                <div class="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex gap-1">
+                    @for($i = 17; $i <= 24; $i++)
+                        @php
+                            $seat = collect($seats)->firstWhere('seat_number', sprintf('%02d', $i));
+                        @endphp
+                        @if($seat)
+                            <div class="text-center">
+                                <div class="block p-1 {{ $seat['reserved'] ? 'opacity-50' : '' }}"
+                                     title="Seat {{ $seat['seat_number'] }} {{ $seat['reserved'] ? '(Reserved)' : '(Available)' }}"
+                                >
+                                    <!-- Hugeicons Seat -->
+                                    <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                         fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" 
+                                              d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                    {{ $seat['seat_number'] }}
+                                </span>
+                            </div>
+                        @endif
+                    @endfor
+                </div>
+
+                {{-- Bottom Single Chair --}}
+                @php
+                    $seat25 = collect($seats)->firstWhere('seat_number', '25');
+                @endphp
+                @if($seat25)
+                    <div class="absolute bottom-16 left-26">
+                        <div class="text-center">
+                            <div class="block p-1 {{ $seat25['reserved'] ? 'opacity-50' : '' }}"
+                                 title="Seat {{ $seat25['seat_number'] }} {{ $seat25['reserved'] ? '(Reserved)' : '(Available)' }}"
+                            >
+                                <!-- Hugeicons Seat -->
+                                <svg class="w-6 h-6 {{ $seat25['reserved'] ? 'text-red-500' : 'text-green-500' }}" 
+                                     fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" 
+                                          d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-bold mt-1 block {{ $seat25['reserved'] ? 'text-red-500' : 'text-green-500' }}">
+                                {{ $seat25['seat_number'] }}
+                            </span>
+                        </div>
+                    </div>
+                @endif
+            </div>
+
+            {{-- Legend untuk Status Kursi --}}
+            <div class="bg-white border rounded-lg p-4">
+                <h3 class="text-sm font-bold text-gray-900 mb-3 text-center">Seat Status</h3>
+                <div class="flex justify-center gap-6 text-xs">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" 
+                                  d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        <span class="text-green-500 font-bold">Available</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" 
+                                  d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        <span class="text-red-500 font-bold">Reserved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Card Book Seat (Bawah) --}}
+        <div class="bg-white rounded-lg shadow-2xl overflow-hidden">
+            {{-- Header Kuning --}}
+            <div class="bg-yellow-400 p-6 text-center">
+                <h3 class="text-2xl font-bold text-gray-800">Book Seat</h3>
+            </div>
+
+            {{-- Area Biru dengan Steps --}}
+            <div class="bg-blue-500 px-6 py-8">
+                <div class="flex justify-between items-center max-w-md mx-auto">
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 {{ $currentStep >= 1 ? 'bg-white text-blue-500 shadow-md' : 'bg-gray-300 text-gray-500' }} rounded-full flex items-center justify-center font-bold text-lg mb-3">1</div>
+                        <span class="text-white text-sm font-medium">Category</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 {{ $currentStep >= 2 ? 'bg-white text-blue-500 shadow-md' : 'bg-gray-300 text-gray-500' }} rounded-full flex items-center justify-center font-bold text-lg mb-3">2</div>
+                        <span class="text-white text-sm font-medium">Pilih Shift & Seat</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-12 h-12 {{ $currentStep >= 3 ? 'bg-white text-blue-500 shadow-md' : 'bg-gray-300 text-gray-500' }} rounded-full flex items-center justify-center font-bold text-lg mb-3">3</div>
+                        <span class="text-white text-sm font-medium">Confirm</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Area Putih dengan Content --}}
+            <div class="bg-white p-8">
+                @if($currentStep === 1)
+                    {{-- Step 1: Category Selection --}}
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Select a Category</h3>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        {{-- Pelajar Category --}}
+                        <div wire:click="selectCategory('pelajar')" 
+                             class="bg-gray-50 border-2 border-gray-200 rounded-lg p-6 text-center hover:border-blue-400 hover:shadow-lg transition-all duration-200 cursor-pointer {{ $selectedCategory === 'pelajar' ? 'border-blue-500 bg-blue-50' : '' }}">
+                            <div class="mb-4">
+                                <svg class="w-16 h-16 mx-auto text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                </svg>
+                            </div>
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">Pelajar</h4>
+                            <p class="text-sm text-gray-600">Khusus untuk pelajar dan mahasiswa dengan fasilitas study area yang nyaman</p>
+                        </div>
+
+                        {{-- Umum Category --}}
+                        <div wire:click="selectCategory('umum')" 
+                             class="bg-gray-50 border-2 border-gray-200 rounded-lg p-6 text-center hover:border-blue-400 hover:shadow-lg transition-all duration-200 cursor-pointer {{ $selectedCategory === 'umum' ? 'border-blue-500 bg-blue-50' : '' }}">
+                            <div class="mb-4">
+                                <svg class="w-16 h-16 mx-auto text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 715.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 919.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <h4 class="text-lg font-bold text-gray-800 mb-2">Umum</h4>
+                            <p class="text-sm text-gray-600">Untuk masyarakat umum yang ingin menikmati suasana library yang tenang</p>
+                        </div>
+                    </div>
+
+                @elseif($currentStep === 2)
+                    {{-- Step 2: Shift & Seat Selection --}}
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Pilih Shift & Seat</h3>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-600 mb-2">Pilih Shift</label>
+                        <select wire:model.live="shift" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                            <option value="A">Shift A (10:00-14:00)</option>
+                            <option value="B">Shift B (14:00-18:00)</option>
+                            <option value="C">Shift C (18:00-22:00)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-600 mb-2">Pilih Tanggal</label>
+                        <input type="date" wire:model.live="date" class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Pilih Kursi</h4>
+                        <div class="bg-gray-100 border-2 border-gray-300 rounded-lg p-4 relative" style="height: 300px;">
+                            {{-- Interactive Seat Layout --}}
+                            @foreach($seats as $seat)
+                                <button wire:click="selectSeat({{ $seat['id'] }})" 
+                                        class="absolute text-center {{ $seat['reserved'] ? 'opacity-50 cursor-not-allowed' : 'hover:scale-110' }} transition-transform duration-200"
+                                        style="top: {{ $seat['top'] }}; left: {{ $seat['left'] }};"
+                                        @if($seat['reserved']) disabled @endif>
+                                    <div class="block p-1 {{ $selectedSeatId === $seat['id'] ? 'ring-2 ring-blue-500' : '' }}">
+                                        <svg class="w-6 h-6 {{ $seat['reserved'] ? 'text-red-500' : ($selectedSeatId === $seat['id'] ? 'text-blue-500' : 'text-green-500') }}" 
+                                             fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" 
+                                                  d="M8 21h8M8 21V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10M8 21H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h2m8 6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] font-bold mt-1 block {{ $seat['reserved'] ? 'text-red-500' : ($selectedSeatId === $seat['id'] ? 'text-blue-500' : 'text-green-500') }}">
+                                        {{ $seat['seat_number'] }}
+                                    </span>
+                                </button>
+                            @endforeach
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">
+                            @if($selectedSeatId)
+                                Kursi terpilih: {{ collect($seats)->firstWhere('id', $selectedSeatId)['seat_number'] }}
+                            @else
+                                Pilih kursi yang tersedia
+                            @endif
+                        </p>
+                    </div>
+
+                @elseif($currentStep === 3)
+                    {{-- Step 3: Confirmation --}}
+                    <h3 class="text-2xl font-bold text-gray-800 mb-8">Konfirmasi Reservasi</h3>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Detail Reservasi</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Kategori:</span>
+                                <span class="font-semibold capitalize">{{ $selectedCategory }}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tanggal:</span>
+                                <span class="font-semibold">{{ date('d/m/Y', strtotime($date)) }}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Shift:</span>
+                                <span class="font-semibold">Shift {{ $shift }}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Kursi:</span>
+                                <span class="font-semibold">{{ collect($seats)->firstWhere('id', $selectedSeatId)['seat_number'] ?? 'Belum dipilih' }}</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="text-gray-600">Harga:</span>
+                                <span class="font-semibold text-green-600">Rp 25.000</span>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                {{-- Navigation Buttons --}}
+                <div class="flex justify-between items-center">
+                    <button wire:click="previousStep" 
+                            class="bg-gray-300 text-gray-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-400 transition-colors duration-200 {{ $currentStep > 1 ? 'cursor-pointer' : 'cursor-not-allowed opacity-50' }}"
+                            @if($currentStep <= 1) disabled @endif>
+                        ← Previous
+                    </button>
+                    
+                    @if($currentStep === 3)
+                        <button wire:click="nextStep" 
+                                class="bg-green-500 text-white px-8 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors duration-200">
+                            Konfirmasi Reservasi
+                        </button>
+                    @else
+                        <button wire:click="nextStep" 
+                                class="bg-blue-500 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors duration-200 {{ $this->canProceedToNextStep() ? 'cursor-pointer' : 'opacity-50 cursor-not-allowed' }}"
+                                @if(!$this->canProceedToNextStep()) disabled @endif>
+                            Next →
+                        </button>
+                    @endif
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+</div>
